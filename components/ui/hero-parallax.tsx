@@ -235,7 +235,7 @@ export const Header = () => {
       inline-flex items-center gap-2 px-6 py-3 rounded-full
       font-medium text-sm
       transition-all duration-300
-      bg-slate-900 text-white shadow-lg hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white
+      bg-blue-600 text-white shadow-lg hover:bg-blue-700
     `}
         >
           Let&apos;s Talk
@@ -300,10 +300,7 @@ export const ProductCard = ({
           href={product.link}
           className={`
             block h-full w-full rounded-2xl overflow-hidden
-            backdrop-blur-xl
-            transition-all duration-500
-            group-hover/product:shadow-2xl group-focus-within/product:shadow-2xl shadow-blue-500/20
-            border border-line bg-surface group-hover/product:border-accent group-focus-within/product:border-accent
+            border border-line bg-surface
           `}
         >
           {/* Image */}
@@ -315,77 +312,14 @@ export const ProductCard = ({
             alt={product.title}
           />
 
-          {/* Hover overlay with glassmorphism */}
           <div
-            className="
-              absolute inset-0 h-full w-full rounded-2xl
-              opacity-0 group-hover/product:opacity-100 group-focus-within/product:opacity-100
-              bg-gradient-to-t from-black/80 via-black/40 to-transparent
-              backdrop-blur-[2px]
-              transition-all duration-500
-            "
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-linear-to-t from-black via-black/65 to-transparent opacity-0 transition-opacity duration-500 group-hover/product:opacity-100 group-focus-within/product:opacity-100"
           />
 
-          {/* Gradient border glow on hover */}
-          <div
-            className="
-              absolute inset-0 rounded-2xl opacity-0 group-hover/product:opacity-100 group-focus-within/product:opacity-100
-              transition-opacity duration-500
-            "
-            style={{
-              background:
-                "linear-gradient(135deg, rgba(59, 130, 246, 0.45), rgba(56, 189, 248, 0.35))",
-              mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
-              maskComposite: "xor",
-              WebkitMaskComposite: "xor",
-              padding: "2px",
-            }}
-          />
-
-          {/* Title card */}
-          <div
-            className="
-              absolute bottom-4 left-4 right-4
-              opacity-0 group-hover/product:opacity-100 group-focus-within/product:opacity-100
-              transform translate-y-4 group-hover/product:translate-y-0 group-focus-within/product:translate-y-0
-              transition-all duration-500
-            "
-          >
-            <div
-              className={`
-                px-4 py-3 rounded-xl
-                backdrop-blur-xl
-                shadow-lg
-                transition-colors duration-300
-                border border-line bg-surface
-              `}
-            >
-              <div className="flex items-center justify-between">
-                <h2
-                  className={`text-sm font-medium truncate transition-colors duration-300 text-fg`}
-                >
-                  {product.title}
-                </h2>
-                <ArrowUpRight className="w-4 h-4 text-accent shrink-0 ml-2" />
-              </div>
-            </div>
-          </div>
-
-          {/* Corner accent */}
-          <div
-            className="
-              absolute top-4 right-4
-              w-8 h-8 rounded-full
-              bg-gradient-to-br from-blue-700 to-sky-700
-              opacity-0 group-hover/product:opacity-100 group-focus-within/product:opacity-100
-              transform scale-0 group-hover/product:scale-100 group-focus-within/product:scale-100
-              transition-all duration-500 delay-100
-              flex items-center justify-center
-              shadow-lg shadow-blue-500/30
-            "
-          >
-            <ArrowUpRight className="w-4 h-4 text-white" />
-          </div>
+          <h2 className="absolute inset-x-5 bottom-5 translate-y-2 text-lg font-semibold text-blue-300 opacity-0 transition-[opacity,translate] duration-500 group-hover/product:translate-y-0 group-hover/product:opacity-100 group-focus-within/product:translate-y-0 group-focus-within/product:opacity-100">
+            {product.title}
+          </h2>
         </a>
       </motion.div>
     </motion.div>
