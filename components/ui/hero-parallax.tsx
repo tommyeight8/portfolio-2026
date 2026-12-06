@@ -317,7 +317,7 @@ export const ProductCard = ({
             className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-black via-black/80 to-transparent opacity-0 transition-opacity duration-500 group-hover/product:opacity-100 group-focus-within/product:opacity-100"
           />
 
-          <h2 className="absolute inset-x-5 bottom-5 translate-y-2 text-lg font-semibold text-blue-600 opacity-0 transition-[opacity,translate] duration-500 group-hover/product:translate-y-0 group-hover/product:opacity-100 group-focus-within/product:translate-y-0 group-focus-within/product:opacity-100">
+          <h2 className="absolute inset-x-5 bottom-5 translate-y-2 text-lg font-semibold text-white opacity-0 transition-[opacity,translate] duration-500 group-hover/product:translate-y-0 group-hover/product:opacity-100 group-focus-within/product:translate-y-0 group-focus-within/product:opacity-100">
             {product.title}
           </h2>
         </a>
