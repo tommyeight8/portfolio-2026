@@ -26,7 +26,7 @@ const gcsCredentials = process.env.GCS_CREDENTIALS
   : undefined;
 
 // Payload uses this origin when generating absolute admin links in email.
-const serverURL = process.env.PAYLOAD_SERVER_URL?.trim() ||
+export const serverURL = process.env.PAYLOAD_SERVER_URL?.trim() ||
   (process.env.VERCEL_ENV === "production" ? "https://www.tommyvong.com" : undefined);
 
 export default buildConfig({
