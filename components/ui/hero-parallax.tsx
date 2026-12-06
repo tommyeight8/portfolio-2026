@@ -299,7 +299,7 @@ export const ProductCard = ({
         <a
           href={product.link}
           className={`
-            block h-full w-full rounded-2xl overflow-hidden
+            relative block h-full w-full overflow-hidden rounded-2xl
             border border-line bg-surface
           `}
         >
@@ -308,16 +308,16 @@ export const ProductCard = ({
             src={product.thumbnail}
             height="600"
             width="600"
-            className="object-cover object-center absolute h-full w-full inset-0 rounded-2xl"
+            className="object-cover object-center absolute h-full w-full inset-0"
             alt={product.title}
           />
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-linear-to-t from-black via-black/65 to-transparent opacity-0 transition-opacity duration-500 group-hover/product:opacity-100 group-focus-within/product:opacity-100"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-black via-black/80 to-transparent opacity-0 transition-opacity duration-500 group-hover/product:opacity-100 group-focus-within/product:opacity-100"
           />
 
-          <h2 className="absolute inset-x-5 bottom-5 translate-y-2 text-lg font-semibold text-blue-300 opacity-0 transition-[opacity,translate] duration-500 group-hover/product:translate-y-0 group-hover/product:opacity-100 group-focus-within/product:translate-y-0 group-focus-within/product:opacity-100">
+          <h2 className="absolute inset-x-5 bottom-5 translate-y-2 text-lg font-semibold text-blue-600 opacity-0 transition-[opacity,translate] duration-500 group-hover/product:translate-y-0 group-hover/product:opacity-100 group-focus-within/product:translate-y-0 group-focus-within/product:opacity-100">
             {product.title}
           </h2>
         </a>
