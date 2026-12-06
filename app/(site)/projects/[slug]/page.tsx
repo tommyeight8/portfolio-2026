@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { serverURL } from "@payload-config";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -19,6 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: project.title,
     description: project.description,
+    metadataBase: serverURL ? new URL(serverURL) : undefined,
     openGraph: image ? { images: [image] } : undefined,
   };
 }

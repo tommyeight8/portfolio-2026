@@ -1,6 +1,6 @@
 import { cache } from "react";
 import { getPayload, type Where } from "payload";
-import config from "@payload-config";
+import config, { serverURL } from "@payload-config";
 import type { Media, Project } from "@/payload-types";
 
 const client = cache(() => getPayload({ config }));
@@ -67,5 +67,12 @@ export function mediaUrl(
 ): string | null {
   const media = asMedia(value);
   if (!media) return null;
-  return (size && media.sizes?.[size]?.url) || media.url || null;
+  const url = (size && media.sizes?.[size]?.url) || media.url || null;
+  if (!url || !serverURL) return url;
+
+  // Payload emits absolute URLs when serverURL is configured. Keep our file
+  // route local so Next.js can optimize it under images.localPatterns.
+  const mediaOrigin = new URL(serverURL).origin;
+  const localFilePrefix = `${mediaOrigin}/api/media/file/`;
+  return url.startsWith(localFilePrefix) ? url.slice(mediaOrigin.length) : url;
 }
