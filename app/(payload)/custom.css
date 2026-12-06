@@ -2,11 +2,16 @@
 :root {
   --brand: #2563eb; /* blue-600 */
   --brand-hover: #1d4ed8; /* blue-700 */
+  --brand-link: #2563eb;
 
   /* Rounded corners to match the public site (Payload defaults: 3px / 4px / 8px). */
   --style-radius-s: 10px;
   --style-radius-m: 12px;
   --style-radius-l: 16px;
+}
+
+html[data-theme="dark"] {
+  --brand-link: #93c5fd;
 }
 
 /* Pill buttons, as on the public site. */
@@ -15,7 +20,7 @@
 }
 
 .btn--style-primary {
-  --bg-color: var(--brand);
+  --bg-color: var(--brand-link);
   --hover-bg: var(--brand-hover);
   --color: #fff;
   --hover-color: #fff;

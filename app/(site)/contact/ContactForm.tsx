@@ -34,7 +34,7 @@ export function ContactForm() {
         {...props}
       />
       {state.errors?.[name] && (
-        <span className="mt-1 block text-rose-500">{state.errors[name]}</span>
+        <span className="mt-1 block text-error">{state.errors[name]}</span>
       )}
     </label>
   );
@@ -60,7 +60,7 @@ export function ContactForm() {
           className="field mt-2 resize-y"
         />
         {state.errors?.message && (
-          <span className="mt-1 block text-rose-500">{state.errors.message}</span>
+          <span className="mt-1 block text-error">{state.errors.message}</span>
         )}
       </label>
 
@@ -79,7 +79,7 @@ export function ContactForm() {
       )}
 
       {state.message && (
-        <p role="alert" className="text-sm text-rose-500">
+        <p role="alert" className="text-sm text-error">
           {state.message}
         </p>
       )}

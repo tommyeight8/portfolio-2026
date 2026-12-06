@@ -2,22 +2,30 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { Reveal, Stagger, StaggerItem } from "@/components/site/Reveal";
-import { getHome, getProjects, getSettings } from "@/lib/data";
-
-const STATUS_DOT = {
-  available: "bg-emerald-500",
-  busy: "bg-amber-500",
-  unavailable: "bg-rose-500",
-} as const;
+import { HeroParallax } from "@/components/ui/hero-parallax";
+import { getHome, getProjects, mediaUrl } from "@/lib/data";
 
 export default async function HomePage() {
-  const [home, settings, featured] = await Promise.all([
+  const [home, featured, heroProjects] = await Promise.all([
     getHome(),
-    getSettings(),
     getProjects({ featured: true, limit: 6 }),
+    getProjects({ limit: 15 }),
   ]);
   // Before anything is marked featured, show the first projects instead of an empty section.
   const projects = featured.length ? featured : await getProjects({ limit: 6 });
+
+  const parallaxItems = heroProjects.flatMap((project) => {
+    const thumbnail = mediaUrl(project.thumbnail, "card");
+    if (!thumbnail) return [];
+
+    return [
+      {
+        title: project.title,
+        link: `/projects/${project.slug}`,
+        thumbnail,
+      },
+    ];
+  });
 
   const services = home.services ?? [];
   const skills = home.skills ?? [];
@@ -29,52 +37,7 @@ export default async function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="hero-mesh">
-        <div className="container-site py-16 sm:py-24">
-          <Reveal className="hero-glass px-6 py-10 sm:px-12 sm:py-14">
-            <Stagger>
-              {settings.availability && (
-                <StaggerItem
-                  as="p"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs text-white/85"
-                >
-                  <span
-                    className={`h-2 w-2 rounded-full ${STATUS_DOT[settings.availabilityStatus ?? "available"]}`}
-                  />
-                  {settings.availability}
-                </StaggerItem>
-              )}
-              <StaggerItem>
-                <h1 className="mt-6 max-w-4xl font-display text-5xl font-semibold leading-[1.05] tracking-tight text-white sm:text-7xl">
-                  {home.hero.headline}
-                </h1>
-              </StaggerItem>
-              {home.hero.subheadline && (
-                <StaggerItem
-                  as="p"
-                  className="mt-6 max-w-2xl text-lg leading-relaxed text-white/75"
-                >
-                  {home.hero.subheadline}
-                </StaggerItem>
-              )}
-              <StaggerItem className="mt-10 flex flex-wrap gap-3">
-                <Link
-                  href="/projects"
-                  className="btn bg-white text-blue-700 hover:bg-blue-50"
-                >
-                  View Projects <ArrowUpRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/contact"
-                  className="btn border border-white/30 bg-white/10 text-white hover:bg-white/20"
-                >
-                  Let&apos;s Talk
-                </Link>
-              </StaggerItem>
-            </Stagger>
-          </Reveal>
-        </div>
-      </section>
+      <HeroParallax products={parallaxItems} />
 
       {/* Selected work */}
       {projects.length > 0 && (
