@@ -108,7 +108,7 @@ export default async function ProjectPage({ params }: Props) {
       )}
 
       <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_18rem]">
-        <Reveal className="min-w-0 lg:border-r lg:border-gray-200 lg:pr-8">
+        <Reveal className="min-w-0 lg:border-r lg:border-line lg:pr-8">
           <span className="eyebrow">Description</span>
           <p className="leading-relaxed text-muted">{project.description}</p>
           {project.content ? (

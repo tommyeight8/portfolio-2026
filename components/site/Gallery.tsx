@@ -145,7 +145,7 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
-              <p className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-white/10 px-3 py-1 text-xs text-white/80">
+              <p className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-zinc-800 px-3 py-1 text-xs text-white">
                 {index! + 1} / {images.length}
               </p>
             </>

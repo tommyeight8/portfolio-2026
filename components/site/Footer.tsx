@@ -48,7 +48,7 @@ export function Footer({ settings }: { settings: SiteSetting }) {
                     rel="noopener noreferrer"
                     aria-label={label}
                     title={label}
-                    className="grid h-10 w-10 place-items-center rounded-full border border-line transition-colors hover:border-accent hover:text-accent"
+                    className="grid h-10 w-10 place-items-center rounded-full border border-control transition-colors hover:border-accent hover:text-accent"
                   >
                     <Icon className="h-[18px] w-[18px]" />
                   </a>

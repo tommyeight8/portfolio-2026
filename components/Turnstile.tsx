@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 
 type TurnstileApi = {
   render: (
@@ -44,6 +44,24 @@ function loadTurnstile(): Promise<TurnstileApi> {
   return loading;
 }
 
+function subscribeToTheme(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["class", "data-theme"],
+  });
+  return () => observer.disconnect();
+}
+
+function getDocumentTheme(): "light" | "dark" {
+  const root = document.documentElement;
+  return root.dataset.theme === "dark" || root.classList.contains("dark") ? "dark" : "light";
+}
+
+function getServerTheme(): "auto" {
+  return "auto";
+}
+
 type Props = {
   siteKey: string;
   /** Called with a fresh token, or null when the token expires or errors. */
@@ -58,7 +76,9 @@ type Props = {
  * Cloudflare Turnstile widget. Inside a <form> it adds a hidden
  * `cf-turnstile-response` field that is submitted with the form.
  */
-export function Turnstile({ siteKey, onToken, resetSignal, theme = "auto", className }: Props) {
+export function Turnstile({ siteKey, onToken, resetSignal, theme, className }: Props) {
+  const documentTheme = useSyncExternalStore(subscribeToTheme, getDocumentTheme, getServerTheme);
+  const widgetTheme = theme ?? documentTheme;
   const container = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
   const onTokenRef = useRef(onToken);
@@ -74,7 +94,7 @@ export function Turnstile({ siteKey, onToken, resetSignal, theme = "auto", class
         if (cancelled || !container.current) return;
         widgetId.current = turnstile.render(container.current, {
           sitekey: siteKey,
-          theme,
+          theme: widgetTheme,
           callback: (token) => onTokenRef.current?.(token),
           "expired-callback": () => onTokenRef.current?.(null),
           "error-callback": () => onTokenRef.current?.(null),
@@ -87,7 +107,7 @@ export function Turnstile({ siteKey, onToken, resetSignal, theme = "auto", class
       if (widgetId.current && window.turnstile) window.turnstile.remove(widgetId.current);
       widgetId.current = null;
     };
-  }, [siteKey, theme]);
+  }, [siteKey, widgetTheme]);
 
   // A token can be verified only once, so ask for a new one whenever the parent says so.
   const firstRun = useRef(true);

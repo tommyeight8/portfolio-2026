@@ -8,6 +8,8 @@
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-line: var(--line);
+  --color-control: var(--control);
+  --color-error: var(--error);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
@@ -18,6 +20,8 @@
   --bg: #ffffff;
   --surface: #ffffff;
   --line: #e4e2df;
+  --control: #8a8580;
+  --error: #be123c;
   --fg: #0c0a09;
   --muted: #5f5b57;
   --accent: #2563eb;
@@ -28,6 +32,8 @@
   --bg: #09090d;
   --surface: #121218;
   --line: #24242e;
+  --control: #666677;
+  --error: #fda4af;
   --fg: #f4f4f6;
   --muted: #a0a0ac;
   --accent: #60a5fa;
@@ -52,6 +58,11 @@ body {
 }
 
 @layer components {
+  :where(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
   .container-site {
     @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
   }
@@ -65,7 +76,7 @@ body {
     @apply bg-blue-600 text-white hover:bg-blue-700;
   }
   .btn-ghost {
-    @apply border border-line text-fg hover:border-fg;
+    @apply border border-control text-fg hover:border-accent;
   }
   .chip {
     @apply inline-flex items-center rounded-full border border-line px-3 py-1 text-xs text-muted;
@@ -74,7 +85,7 @@ body {
     @apply rounded-2xl border border-line bg-surface;
   }
   .field {
-    @apply w-full rounded-xl border border-line bg-surface px-4 py-3 text-sm text-fg outline-none transition-colors placeholder:text-muted/60 focus:border-accent;
+    @apply w-full rounded-xl border border-control bg-surface px-4 py-3 text-sm text-fg transition-colors placeholder:text-muted focus:border-accent;
   }
 }
 
@@ -184,12 +195,13 @@ body {
   width: 2.75rem;
   height: 2.75rem;
   border-radius: 9999px;
-  background: hsl(0 0% 100% / 0.12);
+  background: #27272a;
+  border: 1px solid #85858e;
   color: #fff;
   transition: background 150ms;
 }
 .lightbox-control:hover {
-  background: hsl(0 0% 100% / 0.25);
+  background: #3f3f46;
 }
 @keyframes lightbox-fade {
   from {

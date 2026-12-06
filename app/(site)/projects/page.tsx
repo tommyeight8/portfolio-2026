@@ -44,7 +44,7 @@ export default async function ProjectsPage({ searchParams }: Props) {
               "rounded-full border px-4 py-2 text-sm transition-colors",
               filter.selected
                 ? "border-blue-600 bg-blue-600 text-white"
-                : "border-line text-muted hover:border-blue-600 hover:text-fg",
+                : "border-control text-muted hover:border-blue-600 hover:text-fg",
             )}
           >
             {filter.label}
