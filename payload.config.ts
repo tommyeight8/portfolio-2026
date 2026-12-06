@@ -25,7 +25,12 @@ const gcsCredentials = process.env.GCS_CREDENTIALS
   ? JSON.parse(process.env.GCS_CREDENTIALS.trim().replace(/^'([\s\S]*)'$/, "$1"))
   : undefined;
 
+// Payload uses this origin when generating absolute admin links in email.
+const serverURL = process.env.PAYLOAD_SERVER_URL?.trim() ||
+  (process.env.VERCEL_ENV === "production" ? "https://tommyvong.com" : undefined);
+
 export default buildConfig({
+  serverURL,
   secret: process.env.PAYLOAD_SECRET || "",
   admin: {
     user: Users.slug,
